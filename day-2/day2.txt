@@ -1,0 +1,107 @@
+CAPSTONE: TRAINING MANAGEMENT SYSTEM
+
+ 1. PROBLEM STATEMENT
+Develop a Training Management System that stores and manages learner details, trainer information, courses, enrolments, and assessment results.
+The system should support efficient learner searching, hierarchical course organization, relationship tracking, duplicate detection, and analysis of consecutive assessment scores.
+It should help training staff organize course modules, traverse course structures, identify repeated records, find relationships between courses, and calculate the maximum assessment score over consecutive assessments.
+
+ 2. ENTITY LIST
+Learner
+- learnerID
+- learnerName
+- email
+- department
+
+Trainer
+- trainerID
+- trainerName
+- specialization
+
+Course
+- courseID
+- courseName
+- duration
+- trainerID
+
+Enrolment
+- enrolmentID
+- learnerID
+- courseID
+- enrolmentDate
+- status
+
+Assessment
+- assessmentID
+- learnerID
+- courseID
+- score
+- assessmentDate
+
+Course Module
+- moduleID
+- moduleName
+- parentModuleID
+- courseID
+
+3. DATA-STRUCTURE DECISIONS
+
+1. Binary Tree
+Use to represent hierarchical course modules and organize them in a tree structure. Each node contains data and references to left and right child nodes.
+
+2. Inorder Traversal
+Use to visit course module nodes in Left → Root → Right order.
+
+3. Preorder Traversal
+Use to visit course module nodes in Root → Left → Right order. It can be useful for displaying the hierarchy from parent to child.
+
+4. Postorder Traversal
+Use to visit course module nodes in Left → Right → Root order. It can be useful when processing child modules before their parent module.
+
+5. HashMap
+Use to store learner IDs and their occurrence counts. It helps identify the first non-repeating element efficiently.
+
+6. Graph – Adjacency List
+Use to represent relationships between courses, such as course prerequisites or related courses. An adjacency list stores the connections between vertices.
+
+7. Queue
+Use in Breadth-First Search (BFS) to process graph vertices in First-In, First-Out (FIFO) order.
+
+8. Sliding Window
+Use to analyse consecutive assessment scores and find the maximum sum of scores across a fixed number of assessments.
+
+Sliding Window is an algorithmic technique, not a data structure.
+
+9. Array
+Use to store learner assessment scores sequentially and perform sliding-window calculations.
+
+4. SUMMARY OF THE SIX PROBLEMS
+
+1. Inorder Traversal
+- Algorithm: Inorder Tree Traversal
+- Data structure: Binary Tree
+- Order: Left → Root → Right
+
+2. Preorder Traversal
+- Algorithm: Preorder Tree Traversal
+- Data structure: Binary Tree
+- Order: Root → Left → Right
+
+3. Postorder Traversal
+- Algorithm: Postorder Tree Traversal
+- Data structure: Binary Tree
+- Order: Left → Right → Root
+
+4. First Non-Repeating Element
+- Algorithm: Hash-based Frequency Counting
+- Data structure: HashMap
+- Purpose: Find the first element that appears only once.
+
+5. Graph Traversal
+- Algorithm: Breadth-First Search (BFS)
+- Data structures: Graph (Adjacency List), Queue, Visited Array
+- Purpose: Visit connected vertices level by level.
+
+6. Maximum Sum Subarray of Size K
+- Algorithm: Fixed-Size Sliding Window
+- Data structure: Array
+- Purpose: Find the maximum sum of consecutive assessment scores of size K.
